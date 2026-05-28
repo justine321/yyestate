@@ -1,0 +1,409 @@
+<?php
+require '../components/sidebar/nav_sidebar.php';
+?>
+
+<!-- Page Wrapper -->
+<div class="page-wrapper">
+
+    <!-- Page Content -->
+    <div class="content container-fluid">
+    
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12 d-flex justify-content-between">
+
+                    <div>
+                        <h5 class="page-title">
+                        <i class="la la-file-invoice yyestate-text-primary"></i>
+                        <span>Report Sub Category List</span></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /Page Header -->
+    
+        <div class="row">
+            <div class="container">
+                <div class="card dash-widget border-0">
+                    <div class="card-body">
+
+                        <div class="card-body" id="asset_datatable_wrapper">
+
+                            <div class="mb-4 d-flex justify-content-end">
+                                <div class="d-flex gap-1">
+
+                                    <div class="align-items-center d-flex gap-2">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm yyestate-hover border" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="true">
+                                               <i class="las la-file-excel"></i> Export
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton" data-popper-placement="bottom-start" style="position: absolute; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 33px);">
+                                                <div class="px-3">Chose Export Format</div>
+                                                <hr class="m-1">
+                                                <li><a class="dropdown-item" href="#"><i class="las la-file-csv"></i> Export To CSV</a></li>
+                                                <li><a class="dropdown-item" href="#"><i class="las la-file-excel"></i> Export To Excel</a></li>
+                                                <li><a class="dropdown-item" href="#"> <i class="las la-file-pdf"></i> Export To PDF</a></li>
+                                            </ul>
+                                        </div>
+                                        <button type="button" id="btn_print" class="btn btn-sm yyestate-hover border"><i class="la la-print"></i> Print</button>
+                                        <button type="button" id="btn_automated_report" name="btn_save_report" class="btn btn-sm yyestate-hover border"> <i class="la la-envelope"></i> Automated Report</button>
+                                        <button type="button" id="btn_setup_columns" class=" btn btn-sm yyestate-text-white yyestate-bg-primary w-auto"><i class="la la-cog"></i> Setup Columns</button>
+                                    </div>
+
+                                </div>
+                            </div>               
+                        
+                            <hr>
+                            
+                            <div class="table-responsive">
+                                <table id="asset_datatable" class="table yyestate-datatable mb-0 no-footer table table-border table-bordered table-stripped">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Sub Category</th>
+                                            <th>No. of Assets</th>
+                                            <th>Value of Assets</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    <?php for ($i = 0; $i < 1; $i++) { ?>
+                                        <tr>
+                                            <td>Sample</td>
+                                            <td>Sample</td>
+                                            <td>Sample</td>
+                                            <td>Sample</td>
+                                        </tr>
+                                    <?php } ?>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                        <!-- SETUP COLUMN -->
+                        <div class="form-section d-none" id="setup_column">
+                           
+                            <div class="section-title fs-5"><i class="yyestate-text-primary las la-angle-right"></i>Select Table Columns</div>
+                            <h6 class="section-title text-muted fs-6 m-l-15">Check the columns you want to see in the List.</h6>
+
+                            <div id="tableSectionSetup">
+                                <!-- Row 1 -->
+                                  <div class="d-flex gap-3 mb-3 px-3">
+
+                                    <div class="col-md-3">
+
+                                        <h6 class="section-title fs-6">Category fields</h6>
+
+                                        <div class="form-group">
+                                            <input class=" yyestate-checkbox" type="checkbox" value="Category" id="col_category"  data-table="tableColumnSetUp">
+                                            <label class="form-check-label" for="col_category">
+                                            Category
+                                            </label>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <input class=" yyestate-checkbox" type="checkbox" value="Category Created by" id="col_categorycreatedby"  data-table="tableColumnSetUp">
+                                            <label class="form-check-label" for="col_categorycreatedby">
+                                            Category Created by
+                                            </label>
+                                        </div>
+
+                                       
+                                    </div>
+                                </div>
+
+                                <!-- ASSET FIELDS -->
+                                <div class="d-flex gap-3 mb-3 px-3">
+                                    <div class="col-md-3">
+                                        <h6 class="section-title fs-6">Sub Category fields</h6>
+
+                                        <div class="form-group">
+                                            <input class=" yyestate-checkbox" type="checkbox" value="No. of Assets" id="col_noofassets"  data-table="tableColumnSetUp">
+                                            <label class="form-check-label" for="col_noofassets">
+                                            No. of Assets
+                                            </label>
+                                        </div>
+                                    
+                                        <div class="form-group">
+                                            <input class=" yyestate-checkbox" type="checkbox" value="Sub Category" id="col_sucbcategory"  data-table="tableColumnSetUp">
+                                            <label class="form-check-label" for="col_sucbcategory">
+                                                Sub Category
+                                            </label>
+                                        </div>
+                                    
+                                                                            
+                                        <div class="form-group">
+                                            <input class=" yyestate-checkbox" type="checkbox" value="Sub Category Created by" id="col_sucbcategory"  data-table="tableColumnSetUp">
+                                            <label class="form-check-label" for="col_sucbcategory">
+                                                Sub Category Created by
+                                            </label>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <input class=" yyestate-checkbox" type="checkbox" value="Value of Assets" id="col_valueofassets"  data-table="tableColumnSetUp">
+                                            <label class="form-check-label" for="col_valueofassets">
+                                                Value of Assets
+                                            </label>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <div class="section-title fs-5"><i class="yyestate-text-primary las la-angle-right"></i>Order Table Columns</div>
+                            <h6 class="section-title text-muted fs-6 m-l-15">Rearrange the table column sequence by dragging and dropping columns.</h6>
+
+                            <div class="table-responsive px-3">
+                                <table id="tableColumnSetUp" class="table table-bordered yyestate-table-fs-normal fs-6">
+                                    <thead class="thead-light yyestate-custom-table-header">
+
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Sub Category</th>
+                                            <th>No. of Assets</th>
+                                            <th>Value of Assets</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Sample</td>
+                                            <td>Sample</td>
+                                            <td>Sample</td>
+                                            <td>Sample</td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <hr>
+                            <!-- SORTING FEATURE -->
+                            <div class="section-title fs-5"><i class="yyestate-text-primary las la-angle-right"></i>Sort Report</div>
+                            <h6 class="section-title text-muted fs-6 m-l-15">How you would Like to sort the report?</h6>
+                            <div class="row px-3">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="asset_sort">Sort By..</label>
+                                        <select name="asset_sort" id="asset_sort" class="form-control form-select">
+                                            <option value=""></option>
+                                        </select>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <label for="sort_sequence">Sort Sequence...</label>
+                                        <div class="d-flex py-2 gap-1" id="sort_sequence">
+                                            <input type="radio" class="yyestate-check-radio" name="asc" id="asc">
+                                            <label for="asc">Ascending</label>
+                                            <input type="radio" class="yyestate-check-radio " name="desc" id="desc">
+                                            <label for="desc">Descending</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <hr>
+                            <div class="section-title fs-5"><i class="yyestate-text-primary las la-angle-right"></i>PDF Print Setup</div>
+                           
+                            <div class="col px-3">
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <label for="sort_sequence">Orientation:</label>
+                                        <div class="d-flex py-2 gap-1" id="sort_sequence">
+                                            <input type="radio" class="yyestate-check-radio" name="portrait" id="portrait">
+                                            <label for="portrait">Portrait</label>
+                                            <input type="radio" class="yyestate-check-radio " name="landscape" id="landscape">
+                                            <label for="landscape">Landscape</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+
+                                    <div class="form-group">
+                                        <label for="sort_sequence">Personalization:</label>
+                                        <div class="d-flex py-2 gap-1" id="sort_sequence">
+                                            <input type="checkbox" class="yyestate-checkbox" name="print_my_companyname" id="print_my_companyname">
+                                            <label for="print_my_companyname">Print My Company Name</label>
+                                            <input type="checkbox" class="yyestate-checkbox " name="remove_yyestate_logo" id="remove_yyestate_logo">
+                                            <label for="remove_yyestate_logo">Remove YYESTATE Logo and name (for paid customers)</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+
+                            <!-- ACTIONS -->
+                            <div class="d-flex justify-content-between gap-2">
+                                <div>
+                                    <button class="btn btn-sm yyestate-text-white yyestate-bg-primary" id="btn_load_default"><i class="las la-undo-alt pe-1"></i>Load Default</button>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm yyestate-text-white yyestate-bg-primary" id="btn_generate_report">Generate Report</button>
+                                    <button class="btn yyestate-hover yyestate-w-sm border" id="btn_save_setup">Save Setup</button>
+                                    <button class="btn yyestate-hover yyestate-w-sm border" id="btn_cancel_setup">Cancel</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                        
+    </div>
+    <!-- /Page Content -->
+
+</div>
+<!-- /Page Wrapper -->
+ 
+
+
+<?php require(APP_PATH . 'components/cdns.php') ?>
+<script src="../assets/js/yyestate_custom_daterange.js"></script>
+
+
+<script>
+    const reportMenu = document.getElementById('report_menu');
+    const customerReportArrow = document.getElementById('other_report_arrow');
+    const customerReportMenu = document.getElementById('otherreportsubcategorylist_report_menu');
+    const customerReportUl = customerReportArrow.nextElementSibling;
+
+    if (reportMenu) {
+        customerReportArrow.classList.add('subdrops');
+        reportMenu.querySelector('a').classList.add('active-subdrop');
+        customerReportUl.classList.add('d-block');
+        customerReportMenu.classList.add('active');
+    }
+
+    var $table = $('table#asset_datatable').dataTable();
+
+
+     // SETUP COLUMNS
+    $(document).on('click', 'button#btn_setup_columns', function(){
+        $('div#setup_column').removeClass('d-none').addClass('d-block');
+        $('div#asset_datatable_wrapper').removeClass('d-block').addClass('d-none');
+    });
+    $(document).on('click', 'button#btn_cancel_setup', function(){
+        $('div#setup_column').removeClass('d-block').addClass('d-none');
+        $('div#asset_datatable_wrapper').removeClass('d-none').addClass('d-block');
+    });
+
+
+    $(function(){
+        // create controllers for each table
+        var tables = {
+            tableColumnSetUp: initTable("tableColumnSetUp"),
+        };
+        var tableHeader = {
+            tableLocationHeader: initTableHeader("tableLocationHeader"),
+        }
+        var tableHeader1 = {
+            tableSiteHeader: initTableHeader("tableSiteHeader"),
+        }
+
+
+        $('div#tableSectionSetup').find("input[type=checkbox]").change(function(){
+            var tableId = $(this).data("table");
+            var field = this.value;
+
+           
+
+            if(this.checked){
+                tables[tableId].addColumn(field);
+            } else {
+                tables[tableId].removeColumn(field);
+            }
+
+            syncCheckboxes(tableId);
+        });
+
+
+        // TABLE SWAPPING 
+        $('div#headerSiteSetupColumn').find("input[type=checkbox]").change(function(){
+            var tableId = $(this).data("table");
+            var field = this.value;
+
+            var removeClassesDrop = $('div#siteWrapper');
+
+            if(this.checked){
+                tableHeader1[tableId].addColumn(field);
+                removeClassesDrop.removeClass('yyestate-drophere')
+
+            } else {
+                tableHeader1[tableId].removeColumn(field);
+                removeClassesDrop.addClass('yyestate-drophere')
+
+            }
+    
+            
+            sybcCheckboxesTableSwapping(tableId);
+        });
+        $('div#headerSectionColumnLocationFields').find("input[type=checkbox]").change(function(){
+            var tableId = $(this).data("table");
+            var field = this.value;
+
+            var removeClassesDrop = $('div#locationWrapper');
+           
+
+            if(this.checked){
+                tableHeader[tableId].addColumn(field);
+                removeClassesDrop.removeClass('yyestate-drophere')
+
+            } else {
+                tableHeader[tableId].removeColumn(field);
+                removeClassesDrop.addClass('yyestate-drophere')
+
+            }
+            sybcCheckboxesTableSwapping(tableId);
+        });
+
+
+        $(document).on('click', 'button#btn_save_setup', function(){
+            // Save
+            var savedJSON = saveTable("tableColumnSetUp");
+            // // Save
+            var saved = saveTableSwapping(["tableSiteHeader", "tableLocationHeader"]);
+            console.log(saved);
+
+            // Load
+            loadTableSwapping(saved, ["tableSiteHeader", "tableLocationHeader"]);
+            console.log(savedJSON);
+
+            // Restore
+            restoreTable("tableColumnSetUp", savedJSON);
+
+            showSuccessMessage("Setup has been saved.");
+        });
+
+         syncCheckboxes('tableColumnSetUp');
+         sybcCheckboxesTableSwapping('tableLocationHeader');
+         sybcCheckboxesTableSwapping('tableSiteHeader');
+
+
+        enableTableRowSwapping(["tableSiteHeader", "tableLocationHeader"]);
+        updateDropState("tableLocationHeader", "locationWrapper");
+        updateDropState("tableSiteHeader", "siteWrapper");
+
+
+    });
+
+
+
+
+</script>

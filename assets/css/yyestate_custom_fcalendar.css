@@ -1,0 +1,79 @@
+#yyestate-fcalendar{
+    background:#fff;
+    padding:10px;
+    border-radius:6px;
+    box-shadow:0 0 0 1px #e5e7eb;
+}
+
+/* Header */
+.fc-toolbar-title{
+    font-weight:600;
+    font-size:16px;
+}
+
+/* Toolbar buttons */
+.fc-button{
+    background:#f3f4f6 !important;
+    border:1px solid #e5e7eb !important;
+    color:#111827 !important;
+    box-shadow:none !important;
+}
+.fc-button-primary:not(.fc-button-active){
+    background:#f3f4f6 !important;
+}
+.fc-button-active{
+    
+    background:#b37f4f !important;
+  color:#fff !important;
+}
+
+/* Month grid */
+.fc-theme-standard td,
+.fc-theme-standard th{
+    border:1px solid #e5e7eb;
+}
+
+.fc-col-header-cell{
+    background:#f9fafb;
+    font-weight:600;
+}
+
+/* Day numbers */
+.fc-daygrid-day-number{
+    font-size:12px;
+    color:#2563eb; /* blue dates */
+}
+
+/* Next/previous month dates faded */
+.fc-day-other{
+    background:#fafafa;
+}
+.fc-day-other .fc-daygrid-day-number{
+    color:#93c5fd;
+}
+
+/* Highlight Saturday Feb 7 */
+.fc-day[data-date="2026-02-07"]{
+    background:#fff7dd;
+}
+
+/* Big clean cells like screenshot */
+.fc-daygrid-day{
+    min-height:110px;
+}
+
+/* Add Reservation button */
+.fc-addReservation-button{
+    /* background:#2563eb !important;
+    color:#fff !important;
+    border-radius:4px;
+    padding:0 12px !important; */
+}
+
+/* Remove event clutter */
+.fc-event{
+    background:#2563eb;
+    border:none;
+    font-size:11px;
+    padding:2px;
+}
